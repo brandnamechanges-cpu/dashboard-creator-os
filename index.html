@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Antigravity Toolkit Dash</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+</head>
+<body class="nebula-bg">
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar glass">
+            <div class="sidebar-top">
+                <div class="sidebar-icon active">👛</div>
+                <div class="sidebar-icon">💰</div>
+                <div class="sidebar-icon">📊</div>
+                <div class="sidebar-icon">🎙️</div>
+            </div>
+            <div class="sidebar-bottom">
+                <div class="sidebar-icon">⚙️</div>
+                <div class="sidebar-icon">📂</div>
+            </div>
+        </aside>
+
+        <!-- Main Panel -->
+        <main class="dashboard-main">
+            <div class="toolkit-panel glass">
+                <header class="panel-header">
+                    <div class="header-main">
+                        <div class="logo-area">
+                            <div class="logo-icon">◈</div>
+                            <div class="title-wrap">
+                                <h1>Antigravity Toolkit <span class="version">v1.2</span></h1>
+                                <p class="connection-status"><span class="status-dot"></span> Connected: Solana Mainnet</p>
+                            </div>
+                        </div>
+                        <div class="header-actions">
+                            <span class="action-btn-small">•••</span>
+                            <span class="action-btn-small">✕</span>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="panel-content">
+                    <!-- Top Row -->
+                    <div class="content-row">
+                        <div class="card quota-card">
+                            <h2>Token Quota</h2>
+                            <p class="subtitle">Real-time 'Antigravity Toolkit' the IDE extension arin-on tement.</p>
+                            <div class="quota-body">
+                                <div class="quota-ring-container">
+                                    <svg viewBox="0 0 100 100">
+                                        <circle class="ring-bg" cx="50" cy="50" r="45"></circle>
+                                        <circle class="ring-progress" cx="50" cy="50" r="45" style="stroke-dashoffset: 90.5;"></circle>
+                                    </svg>
+                                    <div class="quota-overlay">
+                                        <span class="pct">68%</span>
+                                    </div>
+                                </div>
+                                <div class="quota-text">
+                                    <div class="usage-value">17,450 / 25,600 $GRAV</div>
+                                    <div class="reset-timer">RESETS IN: 4h 21m</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card analytics-card">
+                            <div class="card-title-row">
+                                <h2>Usage Analytics</h2>
+                                <span class="opt">•••</span>
+                            </div>
+                            <div class="chart-meta">TOKEN CONSUMPTION (24H)</div>
+                            <div class="chart-area">
+                                <canvas id="usageChart"></canvas>
+                            </div>
+                            <div class="chart-legend">
+                                <span class="total">Total Used: <strong>17.4k $GRAV</strong></span>
+                                <span class="avg">Avg: 725/hr</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hands-Free -->
+                    <div class="card toggle-card">
+                        <div class="hands-free-wrap">
+                            <div class="status-pill">ON</div>
+                            <div class="status-label">
+                                <h3>Hands-Free Mode: <span class="hl">Active</span> • <small>Listening for "Hey Gravity..."</small></h3>
+                            </div>
+                            <div class="status-icon">🎧</div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Row -->
+                    <div class="content-row">
+                        <div class="card cache-card">
+                            <div class="card-header">
+                                <h3><span class="c-icon">❐</span> Cache Management</h3>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn-micro">Clear AI Context</button>
+                                <button class="btn-micro">Optimize Local Database</button>
+                                <button class="btn-micro">Sync Remote Assets</button>
+                            </div>
+                            <div class="progress-footer">
+                                <div class="p-bar"><div class="p-fill" style="width: 38%;"></div></div>
+                                <div class="p-label">Cache Usage: 3.8 GB / 10 GB</div>
+                            </div>
+                        </div>
+
+                        <div class="card account-card">
+                            <div class="card-header">
+                                <h3><span class="c-icon">👤</span> Account Settings</h3>
+                            </div>
+                            <div class="account-info">
+                                <p>Plan: <strong>Enterprise</strong></p>
+                                <p>View API Keys</p>
+                                <p>Manage Billing</p>
+                                <p>Log Out</p>
+                            </div>
+                            <div class="wallet-pill">
+                                <span>alex.grav...x8c2</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script type="module" src="main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>
