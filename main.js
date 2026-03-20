@@ -77,13 +77,43 @@ document.addEventListener('DOMContentLoaded', () => {
         options: options
     });
 
-    // Real-time chart simulation
-    setInterval(() => {
-        const newData = Math.floor(Math.random() * 300) + 100;
-        usageChart.data.datasets[0].data.shift();
-        usageChart.data.datasets[0].data.push(newData);
-        usageChart.update('none'); // Update without animation for performance
-    }, 2000);
+    // --- LIVE DATA FETCHING ---
+    const updateLiveData = async () => {
+        try {
+            const resp = await fetch('/usage_data.json');
+            if (resp.ok) {
+                const liveData = await resp.json();
+                
+                // Update quota ring if possible
+                const livePct = Math.min(100, Math.floor((liveData.tokens / 25600000) * 100)); // Normalized
+                pctLabel.textContent = `${livePct}%`;
+                const offset = 282.7 - (282.7 * livePct / 100);
+                ring.style.strokeDashoffset = offset;
+                
+                // Update usage text
+                const usageValue = document.querySelector('.usage-value');
+                if (usageValue) {
+                    usageValue.textContent = `${(liveData.tokens / 1000).toLocaleString()} / 25,600 $GRAV`;
+                }
+
+                // Update chart
+                const newData = liveData.tokens / 10000; // Scaled for chart
+                usageChart.data.datasets[0].data.shift();
+                usageChart.data.datasets[0].data.push(newData);
+                usageChart.update('none');
+                
+                // Update analytics strongest strong
+                document.querySelector('.analytics-card .total Strong').textContent = `${(liveData.tokens / 1000000).toFixed(1)}M $GRAV`;
+            }
+        } catch (e) {
+            console.error("Live data fetch failed:", e);
+        }
+    };
+
+    // Poll every 3 seconds for live 'antigrav' data
+    setInterval(updateLiveData, 3000);
+    updateLiveData(); // Initial fetch
+
 
     // --- QUOTA RING ANIMATION ---
     const ring = document.querySelector('.ring-progress');
